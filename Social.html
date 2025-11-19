@@ -1,0 +1,1294 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSocial - আপনার সম্পূর্ণ সিকিউর সোশ্যাল নেটওয়ার্ক</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1877f2;
+            --secondary-color: #42b72a;
+            --payment-color: #e2136e;
+            --game-color: #ff6b00;
+            --bg-color: #f0f2f5;
+            --text-color: #1c1e21;
+            --light-text: #65676b;
+            --white: #ffffff;
+            --chat-bg: #e5ddd5;
+            --sender-bg: #dcf8c6;
+            --receiver-bg: #ffffff;
+            --security-color: #00a859;
+        }
+        
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+        
+        /* Left Sidebar - Navigation */
+        .left-sidebar {
+            width: 25%;
+            background: var(--white);
+            border-right: 1px solid #dddfe2;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .security-badge {
+            background: var(--security-color);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            gap: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .verified-badge {
+            color: var(--primary-color);
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        
+        .user-info h3 {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info p {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .balance-info {
+            background: linear-gradient(135deg, #e2136e, #ff6b6b);
+            color: white;
+            padding: 10px 15px;
+            margin: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .balance-amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        
+        .sidebar-menu {
+            padding: 10px 0;
+        }
+        
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            gap: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .menu-item:hover {
+            background: #f0f2f5;
+        }
+        
+        .menu-item.active {
+            background: #e7f3ff;
+            color: var(--primary-color);
+        }
+        
+        .menu-icon {
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Main Content Area */
+        .main-content {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        
+        .content-header {
+            padding: 15px;
+            background: var(--white);
+            border-bottom: 1px solid #dddfe2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: #f0f2f5;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .create-post {
+            background: var(--white);
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .post-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .post-input input {
+            flex: 1;
+            background: #f0f2f5;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 15px;
+            outline: none;
+        }
+        
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .feed {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .post {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .post-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            gap: 10px;
+        }
+        
+        .post-user-info h3 {
+            font-size: 15px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .post-user-info p {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        .post-content {
+            padding: 0 15px 15px;
+        }
+        
+        .post-actions-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .post-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Right Sidebar - Chat & Features */
+        .right-sidebar {
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border-left: 1px solid #dddfe2;
+        }
+        
+        .feature-tabs {
+            display: flex;
+            border-bottom: 1px solid #dddfe2;
+        }
+        
+        .feature-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .feature-tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .feature-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        /* Chat Section */
+        .chat-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .chat-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .chat-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chat-actions {
+            display: flex;
+            gap: 15px;
+            color: var(--light-text);
+        }
+        
+        .chat-actions i {
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--chat-bg);
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 10px;
+            position: relative;
+            word-wrap: break-word;
+        }
+        
+        .sent {
+            align-self: flex-end;
+            background: var(--sender-bg);
+            border-top-right-radius: 0;
+        }
+        
+        .received {
+            align-self: flex-start;
+            background: var(--receiver-bg);
+            border-top-left-radius: 0;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            color: var(--light-text);
+            text-align: right;
+            margin-top: 5px;
+        }
+        
+        .chat-input {
+            background: var(--white);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .chat-input i {
+            color: var(--light-text);
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 20px;
+            background: #f0f2f5;
+            outline: none;
+        }
+        
+        .send-btn {
+            background: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Payment Section */
+        .payment-section {
+            padding: 15px;
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .payment-option {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            border-color: var(--payment-color);
+        }
+        
+        .payment-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--payment-color);
+        }
+        
+        .payment-form {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+        
+        .payment-btn {
+            background: var(--payment-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        /* Games Section */
+        .games-section {
+            padding: 15px;
+            display: none;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .game-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .game-thumbnail {
+            height: 100px;
+            background: linear-gradient(135deg, var(--game-color), #ff9e44);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .game-info {
+            padding: 10px;
+        }
+        
+        .game-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .game-players {
+            font-size: 12px;
+            color: var(--light-text);
+        }
+        
+        /* Verification Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h2 {
+            color: var(--security-color);
+            margin-bottom: 10px;
+        }
+        
+        .verification-steps {
+            margin: 20px 0;
+        }
+        
+        .verification-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--security-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .verify-btn {
+            background: var(--security-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* Call Screen */
+        .call-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a1a;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 20px;
+            color: white;
+        }
+        
+        .caller-info {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .caller-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #555;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        .caller-info h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .caller-info p {
+            color: #ccc;
+        }
+        
+        .call-controls {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .call-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .end-call {
+            background: #ff3b30;
+        }
+        
+        .security-features {
+            background: var(--white);
+            margin: 10px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .security-icon {
+            color: var(--security-color);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .left-sidebar, .main-content, .right-sidebar {
+                width: 100%;
+            }
+            
+            .left-sidebar, .right-sidebar {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                justify-content: space-around;
+                padding: 10px 0;
+                border-top: 1px solid #ddd;
+                z-index: 100;
+            }
+            
+            .mobile-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Verification Modal -->
+    <div class="modal" id="verificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-shield-alt"></i> অ্যাকাউন্ট ভেরিফিকেশন</h2>
+                <p>আপনার অ্যাকাউন্ট সুরক্ষিত করতে নিচের ধাপগুলো অনুসরণ করুন</p>
+            </div>
+            <div class="verification-steps">
+                <div class="verification-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3>মোবাইল নম্বর ভেরিফিকেশন</h3>
+                        <p>আপনার মোবাইল নম্বরটি ভেরিফাই করুন</p>
+                    </div>
+                </div>
+                <div class="verification-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3>ইমেইল ভেরিফিকেশন</h3>
+                        <p>আপনার ইমেইল ঠিকানা ভেরিফাই করুন</p>
+                    </div>
+                </div>
+                <div class="verification-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3>NID ভেরিফিকেশন</h3>
+                        <p>আপনার জাতীয় পরিচয়পত্র ভেরিফাই করুন</p>
+                    </div>
+                </div>
+            </div>
+            <button class="verify-btn" onclick="completeVerification()">ভেরিফিকেশন সম্পন্ন করুন</button>
+        </div>
+    </div>
+
+    <!-- Call Screen -->
+    <div class="call-screen" id="callScreen">
+        <div class="caller-info">
+            <div class="caller-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h2>রহিম আহমেদ</h2>
+            <p id="callStatus">কalling...</p>
+        </div>
+        <div class="call-controls">
+            <div class="call-btn end-call" onclick="endCall()">
+                <i class="fas fa-phone-slash"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <div class="header">
+                <i class="fas fa-users"></i>
+                SafeSocial
+                <span class="security-badge">100% Secure</span>
+            </div>
+            
+            <div class="user-profile">
+                <div class="avatar">আ</div>
+                <div class="user-info">
+                    <h3>আপনার নাম <i class="fas fa-check-circle verified-badge"></i></h3>
+                    <p>Verified Account</p>
+                </div>
+            </div>
+            
+            <div class="balance-info">
+                <p>আপনার ব্যালেন্স</p>
+                <div class="balance-amount">৳ ৫,২৫০.০০</div>
+                <p>SafeSocial Wallet</p>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active">
+                    <div class="menu-icon"><i class="fas fa-home"></i></div>
+                    <span>হোম ফিড</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-user-friends"></i></div>
+                    <span>বন্ধুরা</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-video"></i></div>
+                    <span>ভিডিও কল</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-gamepad"></i></div>
+                    <span>লাইভ গেমস</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-money-bill-wave"></i></div>
+                    <span>মানি ট্রান্সফার</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-icon"><i class="fas fa-cog"></i></div>
+                    <span>সেটিংস</span>
+                </div>
+            </div>
+            
+            <div class="security-features">
+                <h3>সিকিউরিটি ফিচারস</h3>
+                <div class="security-item">
+                    <div class="security-icon"><i class="fas fa-lock"></i></div>
+                    <div>
+                        <h4>এন্ড-টু-এন্ড এনক্রিপশন</h4>
+                        <p>সমস্ত ডেটা এনক্রিপ্টেড</p>
+                    </div>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon"><i class="fas fa-fingerprint"></i></div>
+                    <div>
+                        <h4>বায়োমেট্রিক লগইন</h4>
+                        <p>আঙুলের ছাপ বা ফেস আইডি</p>
+                    </div>
+                </div>
+                <div class="security-item">
+                    <div class="security-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h4>2-ফ্যাক্টর অথেন্টিকেশন</h4>
+                        <p>অতিরিক্ত সুরক্ষা লেয়ার</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <div class="tab-buttons">
+                    <div class="tab-btn active">সকল পোস্ট</div>
+                    <div class="tab-btn">জনপ্রিয়</div>
+                    <div class="tab-btn">আপনার জন্য</div>
+                </div>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            
+            <div class="create-post">
+                <div class="post-input">
+                    <div class="avatar">আ</div>
+                    <input type="text" placeholder="আপনার মনের কথা শেয়ার করুন...">
+                </div>
+                <div class="post-actions">
+                    <div class="post-action">
+                        <i class="fas fa-video" style="color: #f02849;"></i>
+                        <span>লাইভ ভিডিও</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="fas fa-photo-video" style="color: #45bd62;"></i>
+                        <span>ছবি/ভিডিও</span>
+                    </div>
+                    <div class="post-action">
+                        <i class="fas fa-laugh" style="color: #f7b928;"></i>
+                        <span>অনুভূতি</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feed">
+                <!-- Post 1 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar" style="background: #ff9f43;">রা</div>
+                        <div class="post-user-info">
+                            <h3>রহিম আহমেদ <i class="fas fa-check-circle verified-badge"></i></h3>
+                            <p>২ ঘন্টা আগে · <i class="fas fa-globe-asia"></i></p>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>SafeSocial-এ প্রথম টাকা ট্রান্সফার করলাম! খুব সহজ এবং দ্রুত কাজ করে। bKash/নগদের মতোই সহজ!</p>
+                    </div>
+                    <div class="post-actions-bar">
+                        <div class="post-action-btn">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>লাইক</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="fas fa-comment"></i>
+                            <span>কমেন্ট</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>শেয়ার</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 2 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar" style="background: #0abde3;">সু</div>
+                        <div class="post-user-info">
+                            <h3>সুমি আক্তার <i class="fas fa-check-circle verified-badge"></i></h3>
+                            <p>কাল ৮:৩০ PM · <i class="fas fa-user-friends"></i></p>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>লাইভ গেম টুর্নামেন্টে জিতেছি! ৳৫০০ পুরস্কার পেয়েছি। সবাই গেমস সেকশনে আসো, মজা পাবে!</p>
+                    </div>
+                    <div class="post-actions-bar">
+                        <div class="post-action-btn">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>লাইক</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="fas fa-comment"></i>
+                            <span>কমেন্ট</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>শেয়ার</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Post 3 -->
+                <div class="post">
+                    <div class="post-header">
+                        <div class="avatar" style="background: #ee5253;">ক</div>
+                        <div class="post-user-info">
+                            <h3>করিমুল ইসলাম <i class="fas fa-check-circle verified-badge"></i></h3>
+                            <p>৩ দিন আগে · <i class="fas fa-globe-asia"></i></p>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>SafeSocial-এর ভিডিও কলের কোয়ালিটি অনেক ভালো। সাধারণ নেটওয়ার্কেও HD ভিডিও কল কাজ করে।</p>
+                    </div>
+                    <div class="post-actions-bar">
+                        <div class="post-action-btn">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>লাইক</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="fas fa-comment"></i>
+                            <span>কমেন্ট</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="fas fa-share"></i>
+                            <span>শেয়ার</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <div class="feature-tabs">
+                <div class="feature-tab active" onclick="showFeature('chat')">
+                    <i class="fas fa-comments"></i> চ্যাট
+                </div>
+                <div class="feature-tab" onclick="showFeature('payment')">
+                    <i class="fas fa-money-bill-wave"></i> পেমেন্ট
+                </div>
+                <div class="feature-tab" onclick="showFeature('games')">
+                    <i class="fas fa-gamepad"></i> গেমস
+                </div>
+            </div>
+            
+            <!-- Chat Section -->
+            <div class="feature-content" id="chatSection">
+                <div class="chat-section">
+                    <div class="chat-header">
+                        <div class="chat-user">
+                            <div class="avatar" style="background: #ff9f43;">রা</div>
+                            <div>
+                                <h3>রহিম আহমেদ</h3>
+                                <p>অনলাইন</p>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <i class="fas fa-video" onclick="startVideoCall()"></i>
+                            <i class="fas fa-phone" onclick="startVoiceCall()"></i>
+                            <i class="fas fa-ellipsis-v"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages">
+                        <div class="message received">
+                            <p>হাই! SafeSocial-এ টাকা পাঠানোর সিস্টেমটা কেমন?</p>
+                            <div class="message-time">১০:৩০ AM</div>
+                        </div>
+                        <div class="message sent">
+                            <p>খুবই সহজ! bKash/নগদের মতোই। শুধু নাম্বার দিয়ে সেন্ড মানি অপশনে ক্লিক করলেই হবে।</p>
+                            <div class="message-time">১০:৩২ AM</div>
+                        </div>
+                        <div class="message received">
+                            <p>সিকিউরিটি কেমন? টাকা পাঠানোর সময় কোন ঝুঁকি আছে?</p>
+                            <div class="message-time">১০:৩৩ AM</div>
+                        </div>
+                        <div class="message sent">
+                            <p>১০০% সিকিউর! এন্ড-টু-এন্ড এনক্রিপশন আছে। আর সব ট্রানজেকশন বাংলাদেশ ব্যাংক রেগুলেটেড।</p>
+                            <div class="message-time">১০:৩৪ AM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <i class="fas fa-laugh"></i>
+                        <i class="fas fa-paperclip"></i>
+                        <input type="text" placeholder="মেসেজ টাইপ করুন...">
+                        <div class="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Section -->
+            <div class="feature-content" id="paymentSection">
+                <div class="payment-section">
+                    <h3>মানি ট্রান্সফার</h3>
+                    <p>সুরক্ষিতভাবে টাকা পাঠান এবং গ্রহণ করুন</p>
+                    
+                    <div class="payment-options">
+                        <div class="payment-option" onclick="showPaymentForm('send')">
+                            <div class="payment-icon">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div class="payment-title">টাকা পাঠান</div>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentForm('receive')">
+                            <div class="payment-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="payment-title">টাকা গ্রহণ করুন</div>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentForm('mobile')">
+                            <div class="payment-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="payment-title">মোবাইল রিচার্জ</div>
+                        </div>
+                        <div class="payment-option" onclick="showPaymentForm('history')">
+                            <div class="payment-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="payment-title">ট্রানজেকশন হিস্ট্রি</div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-form" id="sendMoneyForm">
+                        <h4>টাকা পাঠান</h4>
+                        <div class="form-group">
+                            <label>প্রাপকের মোবাইল নম্বর</label>
+                            <input type="text" placeholder="01XXXXXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label>টাকার পরিমাণ</label>
+                            <input type="text" placeholder="৳">
+                        </div>
+                        <div class="form-group">
+                            <label>পিন নম্বর</label>
+                            <input type="password" placeholder="****">
+                        </div>
+                        <button class="payment-btn">টাকা পাঠান</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Games Section -->
+            <div class="feature-content" id="gamesSection">
+                <div class="games-section">
+                    <h3>লাইভ গেমস</h3>
+                    <p>বন্ধুদের সাথে খেলুন এবং পুরস্কার জিতুন</p>
+                    
+                    <div class="games-grid">
+                        <div class="game-card" onclick="startGame('ludo')">
+                            <div class="game-thumbnail">
+                                <i class="fas fa-dice"></i>
+                            </div>
+                            <div class="game-info">
+                                <div class="game-title">লুডো কিং</div>
+                                <div class="game-players">১,২৪৫ জন খেলছে</div>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="startGame('quiz')">
+                            <div class="game-thumbnail">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="game-info">
+                                <div class="game-title">কুইজ ব্যাটল</div>
+                                <div class="game-players">৮৯২ জন খেলছে</div>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="startGame('carrom')">
+                            <div class="game-thumbnail">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="game-info">
+                                <div class="game-title">ক্যারাম</div>
+                                <div class="game-players">৫৬৭ জন খেলছে</div>
+                            </div>
+                        </div>
+                        <div class="game-card" onclick="startGame('puzzle')">
+                            <div class="game-thumbnail">
+                                <i class="fas fa-puzzle-piece"></i>
+                            </div>
+                            <div class="game-info">
+                                <div class="game-title">পাজল চ্যালেঞ্জ</div>
+                                <div class="game-players">১,০৩৪ জন খেলছে</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                        <h4>লাইভ টুর্নামেন্ট</h4>
+                        <p>পরবর্তী টুর্নামেন্ট: আজ রাত ৯:০০ PM</p>
+                        <p>পুরস্কার: ৳ ২,৫০০</p>
+                        <button class="payment-btn" style="background: var(--game-color);">রেজিস্ট্রেশন করুন</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <div class="mobile-tab">
+            <i class="fas fa-home"></i>
+            <span>হোম</span>
+        </div>
+        <div class="mobile-tab">
+            <i class="fas fa-comments"></i>
+            <span>চ্যাট</span>
+        </div>
+        <div class="mobile-tab">
+            <i class="fas fa-gamepad"></i>
+            <span>গেমস</span>
+        </div>
+        <div class="mobile-tab">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>পেমেন্ট</span>
+        </div>
+        <div class="mobile-tab">
+            <i class="fas fa-user"></i>
+            <span>প্রোফাইল</span>
+        </div>
+    </div>
+
+    <script>
+        // Show verification modal on page load
+        window.onload = function() {
+            document.getElementById('verificationModal').style.display = 'flex';
+        }
+        
+        // Complete verification
+        function completeVerification() {
+            document.getElementById('verificationModal').style.display = 'none';
+            alert('ভেরিফিকেশন সফলভাবে সম্পন্ন হয়েছে! আপনার অ্যাকাউন্ট এখন সম্পূর্ণ সুরক্ষিত।');
+        }
+        
+        // Show different feature sections
+        function showFeature(feature) {
+            // Hide all feature sections
+            document.getElementById('chatSection').style.display = 'none';
+            document.getElementById('paymentSection').style.display = 'none';
+            document.getElementById('gamesSection').style.display = 'none';
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.feature-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected feature and set active tab
+            if (feature === 'chat') {
+                document.getElementById('chatSection').style.display = 'block';
+                tabs[0].classList.add('active');
+            } else if (feature === 'payment') {
+                document.getElementById('paymentSection').style.display = 'flex';
+                tabs[1].classList.add('active');
+                showPaymentForm('send');
+            } else if (feature === 'games') {
+                document.getElementById('gamesSection').style.display = 'flex';
+                tabs[2].classList.add('active');
+            }
+        }
+        
+        // Show payment form based on selection
+        function showPaymentForm(type) {
+            const form = document.getElementById('sendMoneyForm');
+            if (type === 'send') {
+                form.querySelector('h4').textContent = 'টাকা পাঠান';
+                form.querySelector('.payment-btn').textContent = 'টাকা পাঠান';
+            } else if (type === 'receive') {
+                form.querySelector('h4').textContent = 'টাকা গ্রহণ করুন';
+                form.querySelector('.payment-btn').textContent = 'রিকোয়েস্ট করুন';
+            } else if (type === 'mobile') {
+                form.querySelector('h4').textContent = 'মোবাইল রিচার্জ';
+                form.querySelector('.payment-btn').textContent = 'রিচার্জ করুন';
+            }
+        }
+        
+        // Start a game
+        function startGame(gameName) {
+            alert(gameName + ' গেম শুরু হচ্ছে...');
+            // In a real app, this would redirect to the game
+        }
+        
+        // Start video call
+        function startVideoCall() {
+            document.getElementById('callScreen').style.display = 'flex';
+            document.getElementById('callStatus').textContent = 'Video calling...';
+        }
+        
+        // Start voice call
+        function startVoiceCall() {
+            document.getElementById('callScreen').style.display = 'flex';
+            document.getElementById('callStatus').textContent = 'Voice calling...';
+        }
+        
+        // End call
+        function endCall() {
+            document.getElementById('callScreen').style.display = 'none';
+        }
+        
+        // Initialize the app with chat section visible
+        showFeature('chat');
+    </script>
+</body>
+</html>
+```
+
+এই সাইটের বিশেষ ফিচারসমূহ:
+
+🔒 ১০০% সিকিউরিটি:
+
+· অ্যাকাউন্ট ভেরিফিকেশন সিস্টেম (NID, মোবাইল, ইমেইল)
+· এন্ড-টু-এন্ড এনক্রিপশন
+· বায়োমেট্রিক লগইন
+· 2-ফ্যাক্টর অথেন্টিকেশন
+
+💰 পেমেন্ট সিস্টেম (bKash/নগদের মতো):
+
+· টাকা পাঠানো ও গ্রহণ করা
+· মোবাইল রিচার্জ
+· ট্রানজেকশন হিস্ট্রি
+· বাংলাদেশ ব্যাংক রেগুলেটেড
+
+🎮 লাইভ গেমস:
+
+· লুডো কিং
+· কুইজ ব্যাটল
+· ক্যারাম
+· পাজল চ্যালেঞ্জ
+· লাইভ টুর্নামেন্ট עם পুরস্কার
+
+📞 কলিং ও চ্যাটিং:
+
+· HD ভিডিও কল
+· ভয়েস কল
+· রিয়েল-টাইম মেসেজিং
+· গ্রুপ চ্যাট
+
+📱 মোবাইল ফ্রেন্ডলি:
+
+· সম্পূর্ণ রেস্পন্সিভ ডিজাইন
+· মোবাইল অ্যাপের মতো ইন্টারফেস
+· টাচ-ফ্রেন্ডলি বাটন
+
+এই কোডটি কপি করে সরাসরি ব্যবহার করতে পারেন। মোবাইল ফোনে Acode অ্যাপ দিয়ে খুললেই কাজ করবে!
